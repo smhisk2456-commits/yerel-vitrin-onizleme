@@ -199,6 +199,20 @@ document.querySelectorAll('[data-haus]').forEach((btn) => {
     }, 120);
   });
 
+  // 1e. Orientation-aware smart subject framing (landscape center, portrait upper-face focus)
+  const classifyImg = (img) => {
+    if (!img || !img.naturalWidth || !img.naturalHeight) return;
+    const ratio = img.naturalHeight / img.naturalWidth;
+    img.classList.remove('fx-img-land', 'fx-img-portrait', 'fx-img-tall');
+    if (ratio >= 1.55) img.classList.add('fx-img-tall');
+    else if (ratio > 1.05) img.classList.add('fx-img-portrait');
+    else if (ratio <= 0.92) img.classList.add('fx-img-land');
+  };
+  document.querySelectorAll('main img').forEach((img) => {
+    if (img.complete && img.naturalWidth) classifyImg(img);
+    img.addEventListener('load', () => classifyImg(img));
+  });
+
   // 2. Smart scrolled header glass state, circular back-top ring & progress bar sync
   const stickyHeader = document.querySelector('header, .pill-nav-wrap, .salon-header, .site-header');
   const syncScrollUi = () => {
@@ -396,9 +410,10 @@ document.querySelectorAll('[data-haus]').forEach((btn) => {
       hero.querySelectorAll('img').forEach((img) => {
         gsap.fromTo(
           img,
-          { yPercent: -2.5 },
+          { yPercent: -2, scale: 1.06 },
           {
-            yPercent: 2.5,
+            yPercent: 2,
+            scale: 1.06,
             ease: 'none',
             scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.75 }
           }

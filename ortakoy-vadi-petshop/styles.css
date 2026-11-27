@@ -147,6 +147,10 @@ html, body {
   max-width: 100%;
 }
 
+section[id] {
+  scroll-margin-top: 88px;
+}
+
 input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
@@ -466,30 +470,40 @@ body.fx-kb-open .fx-back-top {
   transform: scale(0.985);
 }
 
-.prod-card img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.7s var(--ease-expo);
-}
-.m-card img {
-  width: 100%;
-  height: 210px;
-  object-fit: cover;
-  display: block;
-  transition: transform 0.7s var(--ease-expo);
-}
+.prod-card img,
+.m-card img,
 .p-card img {
   width: 100%;
-  height: 190px;
+  height: auto !important;
+  aspect-ratio: 5 / 4;
   object-fit: cover;
+  object-position: center 22%;
   display: block;
   transition: transform 0.7s var(--ease-expo);
 }
-.bento-photo-card img, .arch-card img, .hero-frame img, .hero-mosaic img, .hero-duo img, .hero-cards img, .hero-visuals img {
+.hv-main img {
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 24%;
+}
+.hv-sub img {
+  height: auto !important;
+  aspect-ratio: 5 / 4;
+  object-fit: cover;
+  object-position: center 22%;
+}
+.bento-photo-card img, .bento-mini img, .arch-card img, .hero-frame img, .hero-mosaic img,
+.hero-duo img, .hero-cards img, .hero-visuals img, .hero-feature img, .hero-photos img,
+.hero-img-pair img, .hero-media-card img, .dept-showcase img, .split-right img,
+.photo-banner img, .stray-photos img, .photo-stack img {
+  object-fit: cover;
+  object-position: center 22%;
   transition: transform 0.7s var(--ease-expo);
 }
+img.fx-img-land { object-position: center center !important; }
+img.fx-img-portrait { object-position: center 20% !important; }
+img.fx-img-tall { object-position: center 18% !important; }
 .prod-card:hover img, .m-card:hover img, .p-card:hover img, .bento-photo-card:hover img, .arch-card:hover img {
   transform: scale(1.055);
   filter: saturate(1.06) contrast(1.02);
@@ -811,6 +825,12 @@ body.fx-kb-open .fx-back-top {
     width: calc(100vw - 24px);
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
+  }
+  .hero-duo img, .hero-frame img, .hero-mosaic img, .hero-cards img, .hero-feature img,
+  .hero-photos img, .hero-img-pair img, .bento-photo-card img, .bento-mini img,
+  .arch-card img, .hv-main img, .hv-sub img {
+    height: auto !important;
+    aspect-ratio: 5 / 4;
   }
 }
 
