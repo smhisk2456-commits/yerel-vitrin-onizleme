@@ -179,6 +179,33 @@ document.querySelectorAll('[data-prestij]').forEach((btn) => {
     }
   });
 
+  // 1d. Hide floating mobile dock & back-to-top while software keyboard is open
+  const isTextField = (el) => {
+    if (!el) return false;
+    const tag = el.tagName;
+    if (tag === 'TEXTAREA' || tag === 'SELECT') return true;
+    if (tag === 'INPUT') {
+      const t = (el.type || 'text').toLowerCase();
+      return !['checkbox', 'radio', 'button', 'submit', 'reset', 'range', 'color', 'file'].includes(t);
+    }
+    return Boolean(el.isContentEditable);
+  };
+  let kbTimer = null;
+  document.addEventListener('focusin', (e) => {
+    if (window.innerWidth <= 900 && isTextField(e.target)) {
+      clearTimeout(kbTimer);
+      document.body.classList.add('fx-kb-open');
+    }
+  });
+  document.addEventListener('focusout', () => {
+    clearTimeout(kbTimer);
+    kbTimer = window.setTimeout(() => {
+      if (!isTextField(document.activeElement)) {
+        document.body.classList.remove('fx-kb-open');
+      }
+    }, 120);
+  });
+
   // 2. Smart scrolled header glass state, circular back-top ring & progress bar sync
   const stickyHeader = document.querySelector('header, .pill-nav-wrap, .salon-header, .site-header');
   const syncScrollUi = () => {
