@@ -13,12 +13,38 @@ function updateStoreStatus() {
       hour12: false
     }).formatToParts(now);
     const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const hourVal = Number(map.hour) + Number(map.minute) / 60;
+    const hourVal = (Number(map.hour) % 24) + Number(map.minute) / 60;
     const isSunday = map.weekday === 'Sun';
-    const isOpen = !(false && isSunday) && hourVal >= 9 && hourVal < 21;
+    const is24h = 9 === 0 && 21 === 24;
+    if (is24h) {
+      dot.classList.toggle('is-closed', false);
+      text.textContent = 'Şu an açık · 7/24 Kesintisiz';
+      return;
+    }
+    const fmtClock = (h) => {
+      const n = ((h % 24) + 24) % 24;
+      const hh = Math.floor(n);
+      const mm = Math.round((n - hh) * 60);
+      return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
+    };
+    const fmtRem = (mins) => {
+      const m = Math.max(1, Math.round(mins));
+      const h = Math.floor(m / 60);
+      const r = m % 60;
+      if (h > 0 && r > 0) return h + ' sa ' + r + ' dk';
+      if (h > 0) return h + ' sa';
+      return r + ' dk';
+    };
+    const eff = (21 > 24 && hourVal < (21 - 24)) ? hourVal + 24 : hourVal;
+    const isOpen = !(false && isSunday) && eff >= 9 && eff < 21;
     dot.classList.toggle('is-closed', !isOpen);
     
-    text.textContent = isOpen ? 'Şu an açık · Her gün 09:00 - 21:00' : 'Şu an kapalı · Her gün 09:00 - 21:00';
+    if (isOpen) {
+      const remMins = (21 - eff) * 60;
+      text.textContent = 'Şu an açık · Kapanışa ' + fmtRem(remMins);
+    } else {
+      text.textContent = 'Şu an kapalı · ' + fmtClock(9) + "'da açılıyor";
+    }
   } catch {
     text.textContent = 'Her gün 09:00 - 21:00';
   }
@@ -218,6 +244,65 @@ document.querySelectorAll('[data-prestij]').forEach((btn) => {
   document.querySelectorAll('main img').forEach((img) => {
     if (img.complete && img.naturalWidth) classifyImg(img);
     img.addEventListener('load', () => classifyImg(img));
+  });
+
+  // 1f. Fullscreen native <dialog> Lightbox on main content photos
+  let fxLightbox = null;
+  const getLightbox = () => {
+    if (fxLightbox) return fxLightbox;
+    fxLightbox = document.createElement('dialog');
+    fxLightbox.className = 'fx-lightbox';
+    fxLightbox.setAttribute('closedby', 'any');
+    fxLightbox.setAttribute('aria-label', 'Görsel önizleme');
+    fxLightbox.innerHTML =
+      '<img class="fx-lb-img" alt="" />' +
+      '<div class="fx-lb-foot"><span class="fx-lb-cap"></span><button type="button" class="fx-lb-close" aria-label="Görseli kapat">&times;</button></div>';
+    document.body.appendChild(fxLightbox);
+    fxLightbox.querySelector('.fx-lb-close').addEventListener('click', () => fxLightbox.close());
+    fxLightbox.addEventListener('click', (e) => {
+      if (e.target === fxLightbox) fxLightbox.close();
+    });
+    return fxLightbox;
+  };
+  document.querySelectorAll('main img').forEach((img) => {
+    if (img.closest('a, button') || img.hasAttribute('data-no-lightbox')) return;
+    const nw = img.naturalWidth || Number(img.getAttribute('width')) || 0;
+    if (nw > 0 && nw < 120) return;
+    img.dataset.fxZoom = '1';
+    img.addEventListener('click', () => {
+      const lb = getLightbox();
+      const lbImg = lb.querySelector('.fx-lb-img');
+      const lbCap = lb.querySelector('.fx-lb-cap');
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.alt || '';
+      if (lbCap) lbCap.textContent = img.alt || '';
+      if (typeof lb.showModal === 'function') lb.showModal();
+    });
+  });
+
+  // 1g. Native Web Share & clipboard copy fallback on [data-fx-share]
+  document.addEventListener('click', async (e) => {
+    const shareBtn = e.target.closest('[data-fx-share]');
+    if (!shareBtn) return;
+    const orig = shareBtn.dataset.origLabel || shareBtn.textContent.trim();
+    shareBtn.dataset.origLabel = orig;
+    const url = window.location.href;
+    const text = shareBtn.dataset.shareText || document.title;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: document.title, text, url });
+        return;
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+      }
+      shareBtn.textContent = 'Bağlantı Kopyalandı ✓';
+      window.setTimeout(() => { shareBtn.textContent = orig; }, 2200);
+    } catch {}
   });
 
   // 2. Smart scrolled header glass state, circular back-top ring & progress bar sync

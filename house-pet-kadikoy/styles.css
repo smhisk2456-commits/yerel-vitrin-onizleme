@@ -850,7 +850,252 @@ img.fx-img-tall { object-position: center 18% !important; }
   }
 }
 
+/* Brand Marquee, Google Review / Share CTA, District FAQ & Lightbox */
+.fx-brand-marquee {
+  padding: 0.9rem 0;
+  border-block: 1px solid rgba(15, 23, 42, 0.08);
+  background: rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+.fx-marquee-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #64748B;
+  text-transform: uppercase;
+  margin-bottom: 0.55rem;
+  text-align: center;
+}
+.fx-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.fx-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+}
+.fx-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  color: #0F172A;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.fx-brand-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #E76F51;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fx-marquee-track {
+    animation: fxMarqueeScroll 34s linear infinite;
+  }
+  .fx-brand-marquee:hover .fx-marquee-track {
+    animation-play-state: paused;
+  }
+  @keyframes fxMarqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+.fx-review-cta {
+  margin-top: 1.5rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: 18px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  color: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.08);
+}
+.fx-review-cta-copy strong {
+  display: block;
+  font-size: 0.96rem;
+  margin-bottom: 0.15rem;
+}
+.fx-review-cta-copy span {
+  font-size: 0.84rem;
+  color: #475569;
+}
+.dark-rev .fx-review-cta, [class*="dark"] .fx-review-cta {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+}
+.dark-rev .fx-review-cta-copy span, [class*="dark"] .fx-review-cta-copy span {
+  color: #CBD5E1;
+}
+.fx-review-cta-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.fx-rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 42px;
+  padding: 0.5rem 1.05rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  transition: transform 0.2s var(--ease-expo), background-color 0.2s ease, border-color 0.2s ease;
+}
+.fx-rc-primary {
+  background: #E76F51;
+  color: #FFFFFF;
+  border-color: #E76F51;
+}
+.fx-rc-outline {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0F172A;
+}
+.fx-rc-btn:hover {
+  transform: translateY(-1px);
+}
+
+.fx-faq-sec {
+  padding: clamp(2.4rem, 5vw, 3.8rem) 0;
+}
+.fx-faq-kicker {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #E76F51;
+  margin-bottom: 0.35rem;
+}
+.fx-faq-grid {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.35rem;
+  max-width: 860px;
+}
+details.fx-faq-item {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+details.fx-faq-item[open] {
+  border-color: color-mix(in srgb, #E76F51 50%, rgba(15, 23, 42, 0.12));
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.1);
+}
+details.fx-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 1.05rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+details.fx-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+details.fx-faq-item summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #E76F51;
+  flex-shrink: 0;
+  line-height: 1;
+}
+details.fx-faq-item[open] summary::after {
+  content: "−";
+}
+.fx-faq-ans {
+  padding: 0 1.25rem 1.15rem;
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+main img[data-fx-zoom] {
+  cursor: zoom-in;
+}
+dialog.fx-lightbox:modal {
+  margin: auto;
+  max-width: min(94vw, 980px);
+  max-height: 92dvh;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 0.85rem;
+  background: rgba(15, 23, 42, 0.95);
+  color: #F8FAFC;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+  overscroll-behavior: contain;
+}
+dialog.fx-lightbox::backdrop {
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+}
+.fx-lb-img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 76dvh;
+  margin: 0 auto;
+  border-radius: 12px;
+  object-fit: contain;
+}
+.fx-lb-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.7rem;
+  font-size: 0.86rem;
+  color: #CBD5E1;
+}
+.fx-lb-close {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .fx-marquee-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+  .fx-brand-pill[aria-hidden="true"] {
+    display: none;
+  }
   .btn:hover, .card-btn:hover, .card-cta:hover,
   .prod-card:hover, .rev-card:hover, .m-card:hover, .p-card:hover, .step-card:hover, .tier-card:hover, .vet-card:hover, .pil-box:hover, .guide-card:hover,
   .prod-card:hover img, .m-card:hover img, .p-card:hover img {
