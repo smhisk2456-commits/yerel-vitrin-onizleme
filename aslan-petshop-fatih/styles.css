@@ -851,9 +851,9 @@ img.fx-img-tall { object-position: center 18% !important; }
 
 /* Brand Marquee, Google Review / Share CTA, District FAQ & Lightbox */
 .fx-brand-marquee {
-  padding: 0.9rem 0;
+  padding: 1.15rem 0;
   border-block: 1px solid rgba(15, 23, 42, 0.08);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   overflow: hidden;
 }
 .fx-marquee-label {
@@ -862,45 +862,60 @@ img.fx-img-tall { object-position: center 18% !important; }
   letter-spacing: 0.08em;
   color: #64748B;
   text-transform: uppercase;
-  margin-bottom: 0.55rem;
+  margin-bottom: 0.7rem;
   text-align: center;
 }
 .fx-marquee-viewport {
   overflow: hidden;
+  padding-block: 0.25rem;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .fx-marquee-track {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
   width: max-content;
 }
-.fx-brand-pill {
+.fx-brand-logo-card {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.38rem 0.9rem;
-  border-radius: 999px;
+  justify-content: center;
+  height: 56px;
+  padding: 0.45rem 1.05rem;
+  border-radius: 14px;
   background: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.09);
-  color: #0F172A;
-  font-size: 0.8rem;
-  font-weight: 700;
-  white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-}
-.fx-brand-pill::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: #C2410C;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 4px 14px -4px rgba(15, 23, 42, 0.07);
   flex-shrink: 0;
+  transition: transform 0.25s var(--ease-expo), box-shadow 0.25s var(--ease-expo), border-color 0.2s ease;
+}
+.fx-brand-logo-card:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: color-mix(in srgb, #C2410C 40%, rgba(15, 23, 42, 0.14));
+  box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.14);
+}
+.fx-brand-svg {
+  display: block;
+  height: 34px;
+  width: auto;
+}
+@media (max-width: 640px) {
+  .fx-brand-logo-card {
+    height: 48px;
+    padding: 0.38rem 0.85rem;
+    border-radius: 12px;
+  }
+  .fx-brand-svg {
+    height: 28px;
+  }
+  .fx-marquee-track {
+    gap: 0.7rem;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
   .fx-marquee-track {
-    animation: fxMarqueeScroll 34s linear infinite;
+    animation: fxMarqueeScroll 30s linear infinite;
   }
   .fx-brand-marquee:hover .fx-marquee-track {
     animation-play-state: paused;
@@ -1092,7 +1107,7 @@ dialog.fx-lightbox::backdrop {
     justify-content: center;
     width: auto;
   }
-  .fx-brand-pill[aria-hidden="true"] {
+  .fx-brand-logo-card[aria-hidden="true"] {
     display: none;
   }
   .btn:hover, .card-btn:hover, .card-cta:hover,
